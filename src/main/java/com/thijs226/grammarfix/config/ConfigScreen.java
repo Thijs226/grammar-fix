@@ -73,6 +73,13 @@ public final class ConfigScreen extends Screen {
     }
 
     @Override
+    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
+        // The menu is opened from the chat command during the same render frame.
+        // A blurred chat background may already exist, so requesting another blur crashes.
+        graphics.fill(0, 0, this.width, this.height, 0xB0000000);
+    }
+
+    @Override
     public void onClose() {
         if (this.minecraft != null) {
             ScreenController.setScreen(this.minecraft, this.parent);
