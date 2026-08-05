@@ -3,6 +3,7 @@ package com.thijs226.grammarfix.command;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.thijs226.grammarfix.GrammarfixMod;
+import com.thijs226.grammarfix.compat.ScreenController;
 import com.thijs226.grammarfix.network.GrammarApi;
 
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
@@ -29,7 +30,8 @@ public final class GrammarCommand {
         dispatcher.register(ClientCommands.literal("gramenu")
                 .executes(ctx -> {
                     var client = ctx.getSource().getClient();
-                    client.execute(() -> GrammarfixMod.requestConfigScreen(client.screen));
+                    client.execute(() -> GrammarfixMod.requestConfigScreen(
+                            ScreenController.getCurrentScreen(client)));
                     ctx.getSource().sendFeedback(Component.literal("Opening GrammarFix settings"));
                     return 1;
                 }));
