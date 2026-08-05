@@ -4,6 +4,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import com.thijs226.grammarfix.command.GrammarCommand;
+import com.thijs226.grammarfix.compat.ScreenController;
 import com.thijs226.grammarfix.config.ConfigScreen;
 
 import net.fabricmc.api.ClientModInitializer;
@@ -51,10 +52,10 @@ public final class GrammarfixMod implements ClientModInitializer {
     }
 
     private static void openConfigScreen(Minecraft client, Screen parent) {
-        if (client.screen instanceof ConfigScreen) {
+        if (ScreenController.getCurrentScreen(client) instanceof ConfigScreen) {
             return;
         }
 
-        client.setScreen(new ConfigScreen(parent));
+        ScreenController.setScreen(client, new ConfigScreen(parent));
     }
 }
