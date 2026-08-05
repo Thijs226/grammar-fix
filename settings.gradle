@@ -1,9 +1,12 @@
-
 pluginManagement {
     repositories {
-        maven { name = 'ModMaven'; url = 'https://maven.modmaven.net' }
-        maven { url 'https://maven.fabricmc.net/' }
+        maven {
+            name = 'Fabric'
+            url = 'https://maven.fabricmc.net/'
+        }
+        mavenCentral()
         gradlePluginPortal()
     }
 }
+
 rootProject.name = 'grammarfix'
