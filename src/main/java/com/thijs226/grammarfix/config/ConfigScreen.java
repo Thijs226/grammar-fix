@@ -1,5 +1,7 @@
 package com.thijs226.grammarfix.config;
 
+import com.thijs226.grammarfix.compat.ScreenController;
+
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
@@ -74,7 +76,7 @@ public final class ConfigScreen extends Screen {
     @Override
     public void onClose() {
         if (this.minecraft != null) {
-            this.minecraft.setScreen(this.parent);
+            ScreenController.setScreen(this.minecraft, this.parent);
         }
     }
 
